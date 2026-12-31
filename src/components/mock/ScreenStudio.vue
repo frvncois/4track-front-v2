@@ -42,7 +42,7 @@ const PLAYHEAD = 1.5
 const demo = () => props.shot.scene === 'demo'
 const tracks = computed<readonly Track[]>(() => {
   if (!demo()) return DEFAULT_TRACKS
-  const t1: Track = { ...DEMO_TRACKS[0]!, fx: !!props.shot.recorded && (props.shot.overlay === 'fx' || props.shot.automation), clips: props.shot.recorded ? [[REC_START, REC_LEN, 'Region 1', 3]] : [] }
+  const t1: Track = { ...DEMO_TRACKS[0]!, fx: !!props.shot.recorded && (props.shot.overlay === 'fx' || !!props.shot.automation), clips: props.shot.recorded ? [[REC_START, REC_LEN, 'Region 1', 3]] : [] }
   return [t1, ...DEMO_TRACKS.slice(1)]
 })
 const recordingStart = () => (demo() ? REC_START : PLAYHEAD)
